@@ -4,6 +4,8 @@ import { Gallery3D } from './components/Gallery3D';
 import { StoryDetail } from './components/StoryDetail';
 import { PortfolioHub } from './components/PortfolioHub';
 import { BookingModal } from './components/BookingModal';
+import { WhatsAppButton } from './components/WhatsAppButton';
+import { STORIES } from './data/portfolio';
 
 export default function App() {
   const [view, setView] = useState('gallery'); // 'gallery' | 'portfolio' | 'detail'
@@ -89,6 +91,12 @@ export default function App() {
         presetType={bookingState.presetType}
         presetNotes={bookingState.presetNotes}
         onClose={() => setBookingState((prev) => ({ ...prev, open: false }))}
+      />
+
+      <WhatsAppButton
+        introDone={introDone}
+        hidden={bookingState.open}
+        storyTitle={view === 'detail' ? STORIES[storyIdx]?.title : null}
       />
     </>
   );

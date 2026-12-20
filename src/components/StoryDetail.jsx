@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { COVERAGES, DELIVS, STORIES } from '../data/portfolio';
+import { buildWhatsAppUrl } from './WhatsAppButton';
 
 export function StoryDetail({
   open,
@@ -158,6 +159,15 @@ export function StoryDetail({
 
           <div className="quick-contact-row">
             <a href="tel:+919639222441">Call +91 96392 22441</a>
+            <a
+              href={buildWhatsAppUrl(
+                `Hi A To Z Film & Photography, I'm interested in "${story.title}" (${coverage}, ${deliv}).`
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp Us ↗
+            </a>
             <a href="https://www.instagram.com/atozfilmphotography/" target="_blank" rel="noopener noreferrer">
               DM @atozfilmphotography
             </a>

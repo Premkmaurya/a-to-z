@@ -767,6 +767,8 @@ section#list.open { opacity: 1; visibility: visible; }
   transition: border-color .2s;
 }
 .btn-outline:hover { border-color: var(--ink); }
+.btn-outline.btn-wa { border-color: rgba(37, 211, 102, 0.55); color: #6EF09A; }
+.btn-outline.btn-wa:hover { border-color: #25D366; background: rgba(37, 211, 102, 0.12); }
 
 .section-bar { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: calc(28 * var(--w)); }
 .list-heading { margin: 0; font-family: var(--cond); font-weight: 600; font-size: calc(38 * var(--w)); text-transform: uppercase; }
@@ -871,6 +873,59 @@ aside.drawer.open { transform: translateX(0); }
 /* Flyer */
 .flyer { position: fixed; z-index: 35; pointer-events: none; transform-origin: top left; background-size: cover; background-position: center; background-repeat: no-repeat; }
 
+/* Floating WhatsApp button */
+.wa-fab {
+  position: fixed;
+  right: calc(28 * var(--u));
+  bottom: calc(34 * var(--u));
+  z-index: 35;
+  height: max(46px, calc(48 * var(--u)));
+  padding: 0 calc(20 * var(--u)) 0 calc(16 * var(--u));
+  border-radius: 99px;
+  background: #25D366;
+  color: #111B14;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: max(12px, calc(12.5 * var(--u)));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(9 * var(--u));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity .3s, transform .25s, background .2s, box-shadow .2s, visibility .3s;
+  visibility: hidden;
+  white-space: nowrap;
+}
+
+.wa-fab.shown {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.wa-fab.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.wa-fab:hover {
+  background: #2FE071;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.32);
+}
+
+.wa-fab-icon {
+  width: max(20px, calc(21 * var(--u)));
+  height: max(20px, calc(21 * var(--u)));
+  flex-shrink: 0;
+}
+
 @media (min-width: 820px) and (max-aspect-ratio: 1/1) {
   .gui-headline { font-size: calc(135 * var(--u)); }
 }
@@ -931,6 +986,17 @@ aside.drawer.open { transform: translateX(0); }
   .list-grid .card { width: 100%; }
   .packages-grid, .process-grid { grid-template-columns: 1fr; }
   aside.drawer { width: min(88vw, 380px); padding: 22px 20px; }
+
+  .wa-fab {
+    right: 16px;
+    bottom: 72px;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    justify-content: center;
+  }
+  .wa-fab-label { display: none; }
+  .wa-fab-icon { width: 24px; height: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

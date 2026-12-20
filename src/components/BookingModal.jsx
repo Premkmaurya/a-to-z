@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { buildWhatsAppUrl } from './WhatsAppButton';
 
 const SHOOT_TYPES = [
   'Wedding Film & Photo',
@@ -117,7 +118,18 @@ export function BookingModal({ open, presetType, presetNotes, onClose }) {
             <strong>A To Z Film &amp; Photography (Moradabad)</strong>.
             <br />
             <br />
-            For immediate date confirmation, call{' '}
+            For immediate date confirmation,{' '}
+            <a
+              href={buildWhatsAppUrl(
+                `Hi A To Z Film & Photography, I'm ${name.trim()}. I'd like to book ${shootType}${dateCity.trim() ? ` for ${dateCity.trim()}` : ''}.${phone.trim() ? ` Contact: ${phone.trim()}.` : ''}${notes.trim() ? ` Notes: ${notes.trim()}` : ''}`
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ textDecoration: 'underline' }}
+            >
+              message us on WhatsApp
+            </a>
+            , call{' '}
             <a href="tel:+919639222441" style={{ textDecoration: 'underline' }}>
               +91 96392 22441
             </a>{' '}

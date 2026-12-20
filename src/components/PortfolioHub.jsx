@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { CATEGORIES, PACKAGES, PROCESS_STEPS, STORIES } from '../data/portfolio';
+import { buildWhatsAppUrl } from './WhatsAppButton';
 
 export function PortfolioHub({ open, scrollTarget, onSelectStory, onOpenBooking }) {
   const sectionRef = useRef(null);
@@ -41,6 +42,14 @@ export function PortfolioHub({ open, scrollTarget, onSelectStory, onOpenBooking 
           </button>
           <a href="tel:+919639222441" className="btn-outline">
             Call 9639222441
+          </a>
+          <a
+            href={buildWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-outline btn-wa"
+          >
+            WhatsApp ↗
           </a>
           <a
             href="https://www.instagram.com/atozfilmphotography/"
@@ -140,6 +149,14 @@ export function PortfolioHub({ open, scrollTarget, onSelectStory, onOpenBooking 
             </button>
             <a href="tel:+919639222441" className="btn-outline">
               ☎️ +91 96392 22441
+            </a>
+            <a
+              href={buildWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-outline btn-wa"
+            >
+              WhatsApp ↗
             </a>
           </div>
         </div>
